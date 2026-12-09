@@ -1,0 +1,39 @@
+﻿[Arrow]
+Path=normal.ani
+
+[Help]
+Path=help.ani
+
+[AppStarting]
+Path=working in background.ani
+
+[Wait]
+Path=busy.ani
+
+[Crosshair]
+Path=precision.ani
+
+[NWPen]
+Path=handwriting.cur
+
+[No]
+Path=unavailable.ani
+
+[SizeNS]
+Path=vertical.ani
+
+[SizeWE]
+Path=horizontal.ani
+
+[SizeNWSE]
+Path=diagonal 1.ani
+
+[SizeNESW]
+Path=diagonal 2.ani
+
+[SizeAll]
+Path=move.ani
+
+[UpArrow]
+Path=alternate.ani
+

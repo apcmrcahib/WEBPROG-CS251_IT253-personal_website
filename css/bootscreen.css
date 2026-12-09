@@ -133,3 +133,13 @@
 .xp-snap-leave-to {
     opacity: 0;
 }
+
+@media (max-width: 480px) {
+    .xp-logo-row {
+        gap: 8px;
+    }
+
+    .xp-title {
+        font-size: 26px;
+    }
+}

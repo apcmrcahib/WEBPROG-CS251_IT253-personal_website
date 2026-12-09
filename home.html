@@ -5,26 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sophia's Webpage</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/bootscreen.css">
+    <link rel="stylesheet" href="css/crt.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.js" defer></script>
+    <script src="js/app.js" defer></script>
 
 </head>
 <body>
-    <div class="crt"> <!--crt effect-->
+    <div id="app">
+        <!-- Windows XP Boot Screen -->
+        <Transition name="xp-snap">
+            <div v-if="isLoading" class="xp-loader" role="status" aria-live="polite">
+                <div class="xp-boot-stage">
+                    <div class="xp-logo-row">
+                        <img
+                            src="https://media.tenor.com/QIkEecOod0kAAAAi/bits-8bits.gif"
+                            alt="8-bit boot logo"
+                            class="xp-boot-gif"
+                        >
+                        <div class="xp-wordmark">
+                            <div class="xp-eyebrow">Sophia's</div>
+                            <div class="xp-title">
+                                Webpage <span class="xp-badge">XP</span>
+                            </div>
+                        </div>
+                    </div>
 
-    <header>
-        <h1>Welcome to Sophia's Webpage</h1>
-    </header>
-    
-    <div class="window"> <!--window-->
-        <div class="title-bar"> <!--title bar--> 
-            <div>
-                <br>
-                      My name is Sophia and I am an IT student. I love to draw and play video games. 
-                    I also like to bake pastries and read books. My favorite color is pink!! and my 
-                    favorite food is pizza. I have a pet dog named Tomtom. I enjoy spending time with 
-                    my friends and family.
+                    <!-- Classic XP dark bar with sliding/stepped blocks -->
+                    <div class="xp-bar-frame">
+                        <div class="xp-bar-blocks" :style="{ transform: 'translateX(' + blockOffset + '%)' }">
+                            <span class="xp-block"></span>
+                            <span class="xp-block"></span>
+                            <span class="xp-block"></span>
+                        </div>
+                    </div>
 
+                    <div class="xp-boot-meta">
+                        <span class="xp-boot-msg">{{ statusText }}</span>
+                    </div>
+                </div>
             </div>
-        </div>
+        </Transition>
+
+    <div class="crt"> <!--crt effect-->
+    
+    <header class="site-header">
+        <h1>Hello, World!</h1>
+    </header>
+
+
+    <div style="align-items: center;" class="home-nav">
+        <a href="about.html" class="nav-link accent">
+            <span>About</span>
+        </a>
+    </div>
+    <div class="home-nav">
+        <a href="projects.html" class="nav-link">
+            <span>Projects</span>
+        </a>
+    </div>
+    <div class="home-nav">
+        <a href="contact.html" class="nav-link">
+            <span>Contact</span>
+        </a>
     </div>
 
     </div> <!--crt effect-->

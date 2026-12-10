@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/bootscreen.css">
     <link rel="stylesheet" href="css/crt.css">
-    <link rel="stylesheet" href="css/cursor.css">
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/vista-window.js" defer></script>
@@ -50,30 +49,63 @@
         </Transition>
 
     <div class="crt"> <!--crt effect-->
-    
-    <header class="site-header">
-        <h1>Hello, World!</h1>
-    </header>
 
     <div class="nav-with-gif">
-        <img src="https://media.tenor.com/A-2DmR4VnfgAAAAi/bits-8bits.gif" alt="8-bitlogo" class="side-nav-gif">
-        <nav id="main-nav" class="bento-nav">
-            <div class="nav-buttons">
-            <a href="#about" class="nav-link accent">
+        <Transition name="start-menu">
+            <section
+                v-if="isStartMenuOpen"
+                id="start-menu"
+                class="start-menu"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="start-menu-title"
+            >
+                <button class="start-menu-close" type="button" aria-label="Close Start menu" @click="closeStartMenu">×</button>
+                <div class="start-menu-profile">
+                    <img
+                        src="photos/profile2.jpg"
+                        alt=""
+                        class="start-menu-avatar"
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h2 id="start-menu-title">Sophia</h2>
+                        <p class="start-menu-subtitle">IT student &amp; creative enthusiast</p>
+                    </div>
+                </div>
+                <div class="start-menu-content">
+                    <div class="start-menu-details">
+                        <p>My name is Sophia and I am an IT student. I love to draw and play video games.
+                            I also like to bake pastries and read books. My favorite color is pink!! and my
+                            favorite food is pizza. I have a pet dog named Tomtom. I enjoy spending time with
+                            my friends and family.</p>
+                        <p class="start-menu-pet"><b>Best buddy: </b> Tomtom, my dog</p>
+                    </div>
+                </div>
+            </section>
+        </Transition>
+        <button
+            class="taskbar-start"
+            type="button"
+            aria-label="Open Start menu"
+            aria-haspopup="dialog"
+            :aria-expanded="isStartMenuOpen"
+            aria-controls="start-menu"
+            @click.stop="toggleStartMenu"
+        >
+            <img src="https://media.tenor.com/A-2DmR4VnfgAAAAi/bits-8bits.gif" alt="" class="side-nav-gif">
+        </button>
+        <nav id="main-nav" class="vista-taskbar" aria-label="Main navigation">
+            <a href="#about" class="taskbar-button">
                 <span>About</span>
             </a>
-        </div>
-        <div class="nav-buttons">
-            <a href="#projects" class="nav-link">
-                <span>Projects</span>
+            <a href="#favorites" class="taskbar-button">
+                <span>Favorites</span>
             </a>
-        </div>
-        <div class="nav-buttons">
-            <a href="#photo" class="nav-link">
+            <a href="#photo" class="taskbar-button">
                 <span>Photo Gallery</span>
             </a>
-        </div>
-    </nav>
+        </nav>
     </div>
 
     <div class="window-stack">
@@ -87,19 +119,72 @@
             </div>
         </div>
         <div class="vista-body">
-            <h3>About Me</h3>
-            <p>
-            My name is Sophia and I am an IT student. I love to draw and play video games. 
-            I also like to bake pastries and read books. My favorite color is pink!! and my 
-            favorite food is pizza. I have a pet dog named Tomtom. I enjoy spending time with 
-            my friends and family.
-            </p>
+            <div class="wc-panel">
+                <!-- Profile banner -->
+                <header class="wc-panel-banner">
+                    <div class="wc-panel-banner-body">
+                        <div class="wc-panel-graphic">
+                            <img src="photos/profile.png" alt="Profile picture">
+                        </div>
+                        <div class="wc-panel-lines">
+                            <h2>About Me</h2>
+                            <p>My name is Sophia and I am currently a student at Asia Pacific College, pursuing a degree in Information Technology.</p>
+                        </div>
+                    </div>
+
+                    <div class="wc-panel-banner-foot">
+                        <span class="wc-panel-watermark" aria-hidden="true">welcome</span>
+                    </div>
+                </header>
+
+                <!-- Skills section -->
+                <div class="wc-panel-main">
+                    <section>
+                        <div class="wc-panel-sec-header">
+                            <span>My skills</span>
+                            <span aria-hidden="true">⌃</span>
+                        </div>
+
+                        <div class="wc-panel-grid">
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f898755.gif" alt="Skill 1">
+                                <p>Programming</p>
+                            </div>
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f1793499.gif" alt="Skill 2">
+                                <p>Web Development</p>
+                            </div>
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f1627235.gif" alt="Skill 3">
+                                <p>Graphics Design</p>
+                            </div>
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f1370732.gif" alt="Skill 4">
+                                <p>Project Planning</p>
+                            </div>
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f1030501.gif" alt="Skill 5">
+                                <p>Problem Solving</p>
+                            </div>
+                            <div class="wc-panel-slot">
+                                <img src="graphics/f1955581.gif" alt="Skill 6">
+                                <p>Communication</p>
+                            </div>
+                        </div>
+
+                        <div class="wc-panel-sec-footer">
+                            <p>Skills that I have developed through my studies and personal projects.</p>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
         </div>
     </div>
 
-    <div id="projects" class="vista-window" role="region">
+    <div id="favorites" class="vista-window" role="region">
         <div class="vista-titlebar">
-            <span class="vista-title">Projects</span>
+            <span class="vista-title">Favorites</span>
             <div class="vista-controls">
                 <span class="vista-win-btn" aria-hidden="true">_</span>
                 <span class="vista-win-btn" aria-hidden="true">□</span>
@@ -107,7 +192,63 @@
             </div>
         </div>
         <div class="vista-body">
-            <!-- Your content goes here -->
+            <div class="wc-panel wc-favorites-panel">
+                <aside class="favorites-sidebar" aria-label="Favorite categories">
+                    <div class="favorites-profile">
+                        <img src="photos/profile2.jpg" alt="" class="favorites-profile-image">
+                        <div>
+                            <h2>Sophia</h2>
+                            <p>My favorites</p>
+                        </div>
+                    </div>
+                    <h3 class="favorites-sidebar-heading">Tasks</h3>
+                    <nav class="favorites-nav" aria-label="Favorite categories">
+                        <a href="#favorite-drawing">Drawing</a>
+                        <a href="#favorite-games">Video Games</a>
+                        <a href="#favorite-baking">Baking</a>
+                        <a href="#favorite-reading">Reading</a>
+                        <a href="#favorite-pink">Pink</a>
+                        <a href="#favorite-pizza">Pizza</a>
+                    </nav>
+                </aside>
+
+                <main class="wc-panel-main favorites-main">
+                    <h2 class="favorites-title">Personalize your favorites</h2>
+                    <p class="favorites-intro">A few things that make me happy.</p>
+                    <section>
+                        <div class="wc-panel-sec-header">
+                            <span>Things I love</span>
+                        </div>
+
+                        <div class="wc-favorites-list">
+                            <div id="favorite-drawing" class="wc-panel-slot">
+                                <img src="graphics/f504835.gif" alt="">
+                                <p>Drawing</p>
+                            </div>
+                            <div id="favorite-games" class="wc-panel-slot">
+                                <img src="graphics/f544412.gif" alt="">
+                                <p>Video Games</p>
+                            </div>
+                            <div id="favorite-baking" class="wc-panel-slot">
+                                <img src="graphics/f820140.gif" alt="">
+                                <p>Baking</p>
+                            </div>
+                            <div id="favorite-reading" class="wc-panel-slot">
+                                <img src="graphics/f951220.gif" alt="">
+                                <p>Reading</p>
+                            </div>
+                            <div id="favorite-pink" class="wc-panel-slot">
+                                <img src="graphics/f1057901.gif" alt="">
+                                <p>Pink</p>
+                            </div>
+                            <div id="favorite-pizza" class="wc-panel-slot">
+                                <img src="graphics/f1104406.gif" alt="">
+                                <p>Pizza</p>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
         </div>
     </div>
 
@@ -121,28 +262,93 @@
             </div>
         </div>
         <div class="vista-body">
-            <div class="photo-gallery" role="region" aria-label="Photo gallery" aria-roledescription="carousel">
-                <button class="photo-gallery-button previous" type="button" aria-label="Previous photo" data-gallery-previous>‹</button>
-                <div class="photo-gallery-viewport">
-                    <div class="photo-gallery-track">
-                        <figure class="photo-gallery-slide">
-                            <img src="photos/background%203.gif" alt="Pixel-art night market under a full moon">
-                        </figure>
-                        <figure class="photo-gallery-slide">
-                            <img src="photos/background%204.gif" alt="Pixel-art storefront with flowers">
-                        </figure>
-                        <figure class="photo-gallery-slide">
-                            <img src="photos/background%205.gif" alt="Pixel-art garden beneath a rainbow">
-                        </figure>
+            <div class="photo-explorer">
+                <div class="explorer-toolbar" role="toolbar" aria-label="File Explorer toolbar">
+                    <div class="explorer-nav-buttons" aria-hidden="true">
+                        <span>‹</span>
+                        <span>›</span>
+                        <span>↑</span>
+                    </div>
+                    <div class="explorer-address">
+                        <span>Pictures</span>
+                        <span aria-hidden="true">›</span>
+                        <strong>Photo Gallery</strong>
+                    </div>
+                    <span class="explorer-search">Search Photo Gallery</span>
+                </div>
+
+                <div class="explorer-workspace">
+                    <aside class="explorer-sidebar">
+                        <h2>Favorite Links</h2>
+                        <nav aria-label="Gallery folders">
+                            <a href="#gallery-photos">Photos</a>
+                            <a href="#gallery-artwork">Artwork</a>
+                            <a href="#gallery-scenes">Pixel-art scenes</a>
+                        </nav>
+                        <h2>Folders</h2>
+                        <p>Pictures</p>
+                        <p>Photo Gallery</p>
+                    </aside>
+
+                    <div class="explorer-content">
+                        <section id="gallery-photos" class="explorer-section">
+                            <h2>Photos</h2>
+                            <div class="explorer-photo-grid">
+                                <figure class="explorer-photo">
+                                    <img src="photos/photo1.png" alt="Sophia standing among tropical plants">
+                                    <figcaption>photo1.png</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/photo2.png" alt="Close-up of a seal plush toy">
+                                    <figcaption>photo2.png</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/photo3.png" alt="Selfie with a smiling face">
+                                    <figcaption>photo3.png</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/photo4.png" alt="Foggy city street at night">
+                                    <figcaption>photo4.png</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section id="gallery-artwork" class="explorer-section">
+                            <h2>Artwork</h2>
+                            <div class="explorer-photo-grid">
+                                <figure class="explorer-photo">
+                                    <img src="photos/album.png" alt="Illustration titled My Mind's in Space">
+                                    <figcaption>album.png</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section id="gallery-scenes" class="explorer-section">
+                            <h2>Pixel-art scenes</h2>
+                            <div class="explorer-photo-grid">
+                                <figure class="explorer-photo">
+                                    <img src="photos/background%202.gif" alt="Pixel-art scene">
+                                    <figcaption>background 2.gif</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/background%203.gif" alt="Pixel-art night market under a full moon">
+                                    <figcaption>background 3.gif</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/background%204.gif" alt="Pixel-art storefront with flowers">
+                                    <figcaption>background 4.gif</figcaption>
+                                </figure>
+                                <figure class="explorer-photo">
+                                    <img src="photos/background%205.gif" alt="Pixel-art garden beneath a rainbow">
+                                    <figcaption>background 5.gif</figcaption>
+                                </figure>
+                            </div>
+                        </section>
                     </div>
                 </div>
-                <button class="photo-gallery-button next" type="button" aria-label="Next photo" data-gallery-next>›</button>
-                <output class="photo-gallery-status" aria-live="polite">1 / 3</output>
             </div>
         </div>
     </div>
     </div>
-
-    <footer class="site-footer">Sophia's Webpage</footer>
 
     </div> <!--crt effect-->

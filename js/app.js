@@ -5,12 +5,32 @@ createApp({
         const isLoading = ref(true);
         const blockOffset = ref(-36);
         const statusText = ref("Starting up...");
-        const guestName = ref("");
-        const guestMsg = ref("");
+        const isStartMenuOpen = ref(false);
 
         let barTimer = null;
         let msgTimers = [];
         let hideTimer = null;
+
+        const toggleStartMenu = () => {
+            isStartMenuOpen.value = !isStartMenuOpen.value;
+        };
+
+        const closeStartMenu = () => {
+            isStartMenuOpen.value = false;
+        };
+
+        const handleDocumentClick = (event) => {
+            if (event.target instanceof Element && !event.target.closest(".taskbar-start, .start-menu")) {
+                closeStartMenu();
+            }
+        };
+
+        const handleDocumentKeydown = (event) => {
+            if (event.key === "Escape" && isStartMenuOpen.value) {
+                closeStartMenu();
+                document.querySelector(".taskbar-start")?.focus();
+            }
+        };
 
         const finishBoot = () => {
             statusText.value = "Ready.";
@@ -23,6 +43,9 @@ createApp({
         };
 
         onMounted(() => {
+            document.addEventListener("click", handleDocumentClick);
+            document.addEventListener("keydown", handleDocumentKeydown);
+
             // Discrete stepped motion like the classic XP loading blocks
             barTimer = setInterval(() => {
                 blockOffset.value += 14;
@@ -36,29 +59,25 @@ createApp({
                 setTimeout(() => { statusText.value = "Loading wallpaper..."; }, 700),
                 setTimeout(() => { statusText.value = "Loading windows..."; }, 1600),
                 setTimeout(() => { statusText.value = "Applying theme..."; }, 2300),
-                setTimeout(finishBoot, 3000) // 3000ms = 3 seconds
+                setTimeout(finishBoot, 3000)
             );
         });
 
         onBeforeUnmount(() => {
+            document.removeEventListener("click", handleDocumentClick);
+            document.removeEventListener("keydown", handleDocumentKeydown);
             clearInterval(barTimer);
             msgTimers.forEach(clearTimeout);
             clearTimeout(hideTimer);
         });
 
-        const postGuestbook = () => {
-            guestName.value = "";
-            guestMsg.value = "";
-        };
-
         return {
             isLoading,
             blockOffset,
             statusText,
-            guestName,
-            guestMsg,
-            finishBoot,
-            postGuestbook
+            isStartMenuOpen,
+            toggleStartMenu,
+            closeStartMenu
         };
     }
 }).mount("#app");

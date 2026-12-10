@@ -29,27 +29,12 @@
     margin-bottom: 44px;
 }
 
-.xp-flag-pixel {
-    display: grid;
-    grid-template-columns: repeat(2, 18px);
-    grid-template-rows: repeat(2, 16px);
-    gap: 3px;
-    padding: 3px;
-    background: #000000;
-    transform: skewY(-6deg);
-}
-
 .xp-boot-gif {
     width: 48px;
     height: 48px;
     object-fit: contain;
     image-rendering: pixelated;
     flex-shrink: 0;
-}
-
-.xp-flag-pixel span {
-    display: block;
-    border: 1px solid rgba(0, 0, 0, 0.45);
 }
 
 .xp-wordmark {

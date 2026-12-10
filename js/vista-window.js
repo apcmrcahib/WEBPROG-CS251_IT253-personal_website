@@ -6,11 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
     win.style.zIndex = String(++topZIndex)
   }
 
-  document.querySelectorAll('.bento-nav a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const target = document.getElementById(link.getAttribute('href').slice(1))
-      if (target?.classList.contains('vista-window')) openWindow(target)
-    })
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.vista-taskbar a[href^="#"]')
+    if (!link) return
+    const target = document.getElementById(link.getAttribute('href').slice(1))
+    if (target?.classList.contains('vista-window')) openWindow(target)
   })
 
   document.querySelectorAll('.vista-window .close').forEach((closeLink) => {
@@ -25,28 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const initialWindow = document.getElementById(window.location.hash.slice(1))
   if (initialWindow?.classList.contains('vista-window')) openWindow(initialWindow)
 
-  document.querySelectorAll('.photo-gallery').forEach((gallery) => {
-    const track = gallery.querySelector('.photo-gallery-track')
-    const slides = Array.from(gallery.querySelectorAll('.photo-gallery-slide'))
-    const status = gallery.querySelector('.photo-gallery-status')
-    let activeSlide = 0
+  document.querySelectorAll('.photo-explorer').forEach((explorer) => {
+    const content = explorer.querySelector('.explorer-content')
+    if (!content) return
 
-    function showSlide(nextSlide) {
-      activeSlide = (nextSlide + slides.length) % slides.length
-      track.style.transform = `translateX(-${activeSlide * 100}%)`
-      slides.forEach((slide, index) => {
-        slide.setAttribute('aria-hidden', String(index !== activeSlide))
+    explorer.querySelectorAll('.explorer-sidebar a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault()
+        const section = explorer.querySelector(link.getAttribute('href'))
+        if (!section) return
+        content.scrollTop += section.getBoundingClientRect().top - content.getBoundingClientRect().top
       })
-      status.textContent = `${activeSlide + 1} / ${slides.length}`
-    }
-
-    gallery.querySelector('[data-gallery-previous]').addEventListener('click', () => {
-      showSlide(activeSlide - 1)
     })
-    gallery.querySelector('[data-gallery-next]').addEventListener('click', () => {
-      showSlide(activeSlide + 1)
-    })
-    showSlide(activeSlide)
   })
 
   document.querySelectorAll('.vista-window').forEach((win) => {
@@ -71,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
       originX = x
       originY = y
 
-      win.classList.add('is-dragging')
       titlebar.setPointerCapture(event.pointerId)
     })
 
@@ -86,8 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function stopDrag(event) {
       if (!isDragging) return
       isDragging = false
-      win.classList.remove('is-dragging')
-
       if (event?.pointerId !== undefined && titlebar.hasPointerCapture(event.pointerId)) {
         titlebar.releasePointerCapture(event.pointerId)
       }

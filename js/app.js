@@ -1,6 +1,7 @@
 const { createApp, ref, onMounted, onBeforeUnmount } = Vue;
 
 createApp({
+    // Initializes the boot-screen state and starts the loading sequence.
     setup() {
         const isLoading = ref(true);
         const blockOffset = ref(-36);
@@ -11,20 +12,24 @@ createApp({
         let msgTimers = [];
         let hideTimer = null;
 
+        // Toggles the Start menu open or closed.
         const toggleStartMenu = () => {
             isStartMenuOpen.value = !isStartMenuOpen.value;
         };
 
+        // Closes the Start menu.
         const closeStartMenu = () => {
             isStartMenuOpen.value = false;
         };
 
+        // Closes the Start menu when a click occurs outside it.
         const handleDocumentClick = (event) => {
             if (event.target instanceof Element && !event.target.closest(".taskbar-start, .start-menu")) {
                 closeStartMenu();
             }
         };
 
+        // Closes the Start menu and restores focus with the Escape key.
         const handleDocumentKeydown = (event) => {
             if (event.key === "Escape" && isStartMenuOpen.value) {
                 closeStartMenu();
@@ -32,6 +37,7 @@ createApp({
             }
         };
 
+        // Stops the boot timers and hides the boot screen after loading finishes.
         const finishBoot = () => {
             statusText.value = "Ready.";
             clearInterval(barTimer);
@@ -42,6 +48,7 @@ createApp({
             }, 150);
         };
 
+        // Registers document events and starts boot-screen animations after mounting.
         onMounted(() => {
             document.addEventListener("click", handleDocumentClick);
             document.addEventListener("keydown", handleDocumentKeydown);
@@ -63,6 +70,7 @@ createApp({
             );
         });
 
+        // Removes document listeners and timers before the app unmounts.
         onBeforeUnmount(() => {
             document.removeEventListener("click", handleDocumentClick);
             document.removeEventListener("keydown", handleDocumentKeydown);

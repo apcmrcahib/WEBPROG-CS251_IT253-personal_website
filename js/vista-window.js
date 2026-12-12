@@ -1,11 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
   let topZIndex = 0
 
+  // Displays a window and moves it to the front of the other windows.
   function openWindow(win) {
     win.classList.add('is-open')
     win.style.zIndex = String(++topZIndex)
   }
 
+  // Opens a Vista window when its taskbar link is selected.
   document.addEventListener('click', (event) => {
     const link = event.target.closest('.vista-taskbar a[href^="#"]')
     if (!link) return
@@ -13,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (target?.classList.contains('vista-window')) openWindow(target)
   })
 
+  // Adds close behavior to each window's close button.
   document.querySelectorAll('.vista-window .close').forEach((closeLink) => {
     closeLink.addEventListener('click', () => {
       const win = closeLink.closest('.vista-window')
@@ -22,14 +25,17 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
+  // Opens the window referenced by the current URL hash on page load.
   const initialWindow = document.getElementById(window.location.hash.slice(1))
   if (initialWindow?.classList.contains('vista-window')) openWindow(initialWindow)
 
+  // Provides internal scrolling links for each photo explorer.
   document.querySelectorAll('.photo-explorer').forEach((explorer) => {
     const content = explorer.querySelector('.explorer-content')
     if (!content) return
 
     explorer.querySelectorAll('.explorer-sidebar a[href^="#"]').forEach((link) => {
+      // Scrolls the explorer to the section selected by the sidebar link.
       link.addEventListener('click', (event) => {
         event.preventDefault()
         const section = explorer.querySelector(link.getAttribute('href'))
@@ -39,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
+  // Enables pointer dragging for every Vista window title bar.
   document.querySelectorAll('.vista-window').forEach((win) => {
     const titlebar = win.querySelector('.vista-titlebar')
     if (!titlebar) return
@@ -51,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let x = 0
     let y = 0
 
+    // Begins a drag and records the title bar's starting position.
     titlebar.addEventListener('pointerdown', (event) => {
       if (event.target.closest('.vista-win-btn')) return
       if (event.pointerType === 'mouse' && event.button !== 0) return
@@ -64,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       titlebar.setPointerCapture(event.pointerId)
     })
 
+    // Moves the window as the pointer drags across the screen.
     titlebar.addEventListener('pointermove', (event) => {
       if (!isDragging) return
 
@@ -72,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
       win.style.transform = `translate3d(${x}px, ${y}px, 0)`
     })
 
+    // Ends the drag and releases pointer capture when the interaction finishes.
     function stopDrag(event) {
       if (!isDragging) return
       isDragging = false
